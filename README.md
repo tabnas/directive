@@ -4,6 +4,7 @@
 [![npm](https://tabnas.github.io/status/badges/directive-npm.svg)](https://www.npmjs.com/package/@tabnas/directive)
 [![CI](https://github.com/tabnas/directive/actions/workflows/ci.yml/badge.svg)](https://github.com/tabnas/directive/actions/workflows/ci.yml)
 [![go](https://tabnas.github.io/status/badges/directive-go.svg)](https://pkg.go.dev/github.com/tabnas/directive/go)
+[![crates.io](https://tabnas.github.io/status/badges/directive-crate.svg)](https://crates.io/crates/tabnas-directive)
 [![tabnas standard](https://tabnas.github.io/status/badges/directive-standard.svg)](https://tabnas.github.io/status/)
 <!-- /tabnas-badges -->
 
