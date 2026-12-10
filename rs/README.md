@@ -35,10 +35,9 @@ examples below name both, so add both:
 cargo add tabnas-directive tabnas-parser
 ```
 
-This repository's own `Cargo.toml` is not the published one: it takes the
-engine by path from a sibling checkout, `https://github.com/tabnas/parser`
-cloned beside it. The release workflow swaps that path for a crates.io
-version when it publishes the crate.
+This repository's own `Cargo.toml` names the engine from crates.io too, at
+the version `Cargo.lock` records, so a build here needs no other checkout
+and the crate publishes as committed.
 
 ## Use
 
@@ -74,8 +73,8 @@ a `pair`.
 
 ## Build and test
 
-This crate takes the engine as a path dependency on the sibling
-checkout, so there is nothing to fetch by hand:
+This crate takes the engine from crates.io, at the version `Cargo.lock`
+records, so it needs no other checkout:
 
 ```bash
 cargo build --all-targets

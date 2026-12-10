@@ -43,6 +43,7 @@
   ],
   "devDependencies": {
     "@tabnas/debug": "*",
+    "@tabnas/json": "*",
     "@tabnas/parser": "*",
     "@tabnas/railroad": "*",
     "@tabnas/support": "*",

@@ -315,15 +315,16 @@ fn action_option_prop_missing_segments_resolve_to_undefined() {
     );
 
     // A missing path leaves the directive's node undefined, so the mini
-    // grammar's `val` rule falls back to its own opening token — which,
-    // for a directive, is the open token's source. TypeScript does exactly
-    // the same: `tabnas.util.prop` answers undefined and `@val-bc` then
-    // resolves `r.o0`. The assertion pins that fallback rather than an
-    // undefined result.
+    // grammar's `val` rule falls back to its own opening token's value, and
+    // a fixed token such as the directive's open token has none: the
+    // engine's rule, as in TypeScript and Go. The parse is undefined, which
+    // the engine returns as null. TypeScript does exactly the same:
+    // `tabnas.util.prop` answers undefined, `@val-bc` resolves `r.o0`, and
+    // `parse('@y')` is undefined.
     let value = parser.parse("@y").expect("@y parses");
     assert!(
-        value.deep_equal(&Value::String("@".into())),
-        "@y => {value}, want the val fallback \"@\""
+        value.deep_equal(&Value::Null),
+        "@y => {value}, want null, the undefined result"
     );
 }
 
