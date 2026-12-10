@@ -136,8 +136,10 @@ proxy and crates.io, at the version its manifest and lockfile name:
   `node_modules/@tabnas/*` copies with symlinks to sibling checkouts, to
   test against unreleased siblings; a later `npm install` or `npm ci` puts
   the registry copies back.
-  (`@tabnas/debug` and `@tabnas/railroad` are also `*` **devDependencies**
-  — see below.) `engines.node` is `>=24`.
+  (`@tabnas/debug`, `@tabnas/railroad` and `@tabnas/json` are also `*`
+  **devDependencies**: the first two are described below, and
+  `@tabnas/json` is the host grammar the doc examples run on.)
+  `engines.node` is `>=24`.
 - Rust: `rs/Cargo.toml` declares `tabnas = { package = "tabnas-parser", version = "0.12.22" }`,
   from crates.io, and `release.yml`'s `crates` job publishes this crate
   as committed. `rs/Cargo.lock` is committed, and `ci/rust/run.sh` runs
@@ -152,9 +154,8 @@ proxy and crates.io, at the version its manifest and lockfile name:
   of a vendor replace.
 
 No runtime needs a sibling checkout, and CI clones none: it installs what
-a consumer installs. The TypeScript doc examples run on `@tabnas/json`,
-which `ts/package.json` does not declare, so they need it installed (see
-"Releasing").
+a consumer installs, including the published `@tabnas/json` that the
+TypeScript doc examples run on.
 
 `scripts/fetch-parser.sh` downloads the engine's GitHub `main` branch
 over HTTPS into `vendor/` (pin a ref with `TABNAS_PARSER_REF`;
@@ -379,16 +380,16 @@ The steps, in order:
    suite then passes against unreleased code while appearing to verify the
    published one. Reinstalling is the part that matters.
 
-   One thing a clean install does **not** isolate:
+   A clean install covers the doc examples too.
    `ts/test/doc-examples.test.*` resolves a doc example's `require`
-   through `node_modules` first, but a `@tabnas/*` package that is not
+   through `node_modules` first; only a `@tabnas/*` package that is not
    installed falls back to the sibling checkout `../<x>/ts`
    (`const TABNAS = path.join(REPO, '..')`), and `@tabnas/directive`
    itself to this repository's `ts/`. The tested examples require
-   `@tabnas/json`, which `ts/package.json` does not declare, so they run
-   against a sibling `json` checkout where one is built, not a published
-   release, and fail with `MODULE_NOT_FOUND` where none is. CI clones no
-   sibling, so there `@tabnas/json` has to be installed for them to run.
+   `@tabnas/json` and `@tabnas/parser`, which `ts/package.json` declares,
+   so they run against the registry copies, unless admin's
+   `scripts/link.sh` has linked a sibling over one, in which case that
+   sibling has to be built.
 
    `npm test` already compiles here: `ts/package.json` sets `pretest` to
    `npm run build`, which npm runs automatically. No separate build step is

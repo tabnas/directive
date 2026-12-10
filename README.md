@@ -82,8 +82,8 @@ it. The tests bring their own small grammar
 [`go/mini_grammar_test.go`](go/mini_grammar_test.go),
 [`rs/tests/common/mini_grammar.rs`](rs/tests/common/mini_grammar.rs)):
 just enough structure (scalars, explicit lists and maps) to exercise the
-plugin. The TypeScript doc examples run on `@tabnas/json`, which this
-package does not declare, so they also need it installed.
+plugin. The TypeScript doc examples run on `@tabnas/json`, which
+`ts/package.json` declares as a development dependency.
 
 The Makefile does **not** run the fetch scripts; it builds and tests the
 checkout as it stands:

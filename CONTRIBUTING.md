@@ -29,13 +29,11 @@ Every side installs published packages, at the versions the manifests and
 lockfiles name: `@tabnas/*` from the npm registry, `github.com/tabnas/*/go`
 from the module proxy, and the engine from crates.io as `tabnas-parser`.
 None needs another checkout, and CI resolves exactly what a consumer does:
-it clones no other repository. The TypeScript doc examples run on
-`@tabnas/json`, which `ts/package.json` does not declare, so they need it
-installed. To work against unreleased siblings, clone them into the same
-parent directory and run admin's `scripts/link.sh`, which links them over
-`ts/node_modules/@tabnas/*` and writes a `go.work` one level up. Never
-commit that wiring, nor a `replace` or a Cargo `path` to a sibling: a
-change in another repository arrives here by its release.
+it clones no other repository. To work against unreleased siblings, clone
+them into the same parent directory and run admin's `scripts/link.sh`,
+which links them over `ts/node_modules/@tabnas/*` and writes a `go.work`
+one level up. Never commit that wiring, nor a `replace` or a Cargo `path`
+to a sibling: a change in another repository arrives here by its release.
 
 ## Commit messages
 
