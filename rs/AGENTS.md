@@ -21,10 +21,10 @@ intentional TS / Go / Rust differences.
   and `doc/*.md` as compiled tests, so a doc example that stops compiling
   or stops producing what the doc claims fails the build.
 - Crate `tabnas-directive`, library `tabnas_directive`. The engine crate
-  `tabnas` is a **path dependency on the sibling checkout**
-  (`../../parser/rs`). The engine is on crates.io as `tabnas-parser`, but
-  the committed manifest stays path-only, so there is no version to fall
-  back on. Clone `https://github.com/tabnas/parser` next to this repo.
+  `tabnas` comes from **crates.io** as `tabnas-parser`, at the version the
+  committed `Cargo.lock` records, as a consumer gets it: no checkout
+  beside this repository is read. `../ci/rust/run.sh` runs every cargo
+  command `--locked` against that lock.
 
 ```bash
 cargo build --all-targets

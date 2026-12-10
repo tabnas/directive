@@ -51,9 +51,9 @@ A minimal host grammar (used by the tests) lives in
 The `tabnas` engine is the only dependency, and `npm install` installs the
 published release. From the repository root, `make build` / `make test`
 build and test all three implementations, and fetch nothing. The tests
-bring their own small grammar. The doc examples need a built sibling
-`json` checkout: `@tabnas/json` is required there and absent from
-`package.json`. See the [root README](../README.md) and
+bring their own small grammar. The doc examples need `@tabnas/json`
+installed: they require it, and `package.json` does not declare it. See
+the [root README](../README.md) and
 [`../AGENTS.md`](../AGENTS.md).
 
 
